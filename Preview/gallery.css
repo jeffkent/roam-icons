@@ -41,7 +41,7 @@ i > svg { width: 100%; height: 100% }
 .square > i, .searchbox > i, nav i { width: 20px; height: 20px }
 .topbar { position: sticky; top: 0; background: var(--paper); z-index: 4; border-bottom: 1px solid var(--line) }
 .top-inner, .layout { max-width: 1600px; margin: 0 auto; padding: 0 clamp(20px,3.5vw,64px); display: grid;
-  grid-template-columns: clamp(176px,14.5vw,215px) minmax(0,1fr) clamp(284px,23vw,342px);
+  grid-template-columns: clamp(176px,14.5vw,215px) minmax(0,1fr) clamp(308px,23vw,342px);
   gap: clamp(22px,2.6vw,42px) }
 .top-inner { min-height: 82px }
 .brand { gap: 10px; font-size: 21px; letter-spacing: -.045em; font-weight: 730; white-space: nowrap }
@@ -104,13 +104,13 @@ nav .section { color: var(--dim); font-size: 11px; font-weight: 650; text-transf
 .metadata span+span::before { content: "·"; margin-right: 8px }
 .field { min-height: 44px; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 570 }
 .colors { gap: 0; margin-right: -4px }
-.colors button { width: clamp(36px,calc(4.6vw - 17px),44px); height: 44px; position: relative }
+.colors button { width: 44px; height: 44px; position: relative }
 .colors button::before { width: 22px; height: 22px; border-radius: 50%; background: var(--swatch); content: "" }
 .colors button[aria-pressed=true]::after { content: ""; position: absolute; width: 26px; height: 26px; border: 1.5px solid var(--swatch); border-radius: 50% }
 .adjust input { width: 54%; accent-color: var(--action); cursor: pointer; margin: 0; height: 44px }
 #pixels { font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; min-width: 51px; text-align: center; padding: 4px 7px; border-radius: 8px; background: var(--soft) }
 .formats { background: var(--soft); border-radius: 12px; padding: 4px; margin: 12px 0 }
-.formats button { flex: 1; font-weight: 560; border-radius: 9px; color: var(--muted); min-height: 36px; font-size: 13px }
+.formats button { flex: 1; font-weight: 560; border-radius: 9px; color: var(--muted); min-height: 44px; font-size: 13px }
 .formats button[aria-pressed=true] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 4px #0b17351a }
 pre { border: 1px solid var(--line); background: var(--soft); border-radius: 12px; min-height: 64px; max-height: 100px; overflow: auto;
   padding: 11px 12px; white-space: pre-wrap; overflow-wrap: anywhere; margin-bottom: 12px; font: 12px/1.5 "SFMono-Regular", Consolas, monospace; color: var(--ink) }
@@ -139,7 +139,6 @@ button.inline-link { display: inline; font: inherit; min-height: 0; padding: 0; 
 .options button span { min-width: 0 }
 @media(min-width:901px) {
   .cell { scroll-margin: 105px 0 16px }
-  .formats button { min-height: 44px }
 }
 @media(max-height:825px) and (min-width:901px) {
   .top-inner { min-height: 70px }
@@ -156,8 +155,9 @@ button.inline-link { display: inline; font: inherit; min-height: 0; padding: 0; 
   .tools { gap: 4px }
 }
 @media(max-width:1100px) {
-  .top-inner, .layout { gap: 20px; grid-template-columns: 162px minmax(0,1fr) 272px; padding-inline: 22px }
+  .top-inner, .layout { gap: 20px; grid-template-columns: 162px minmax(0,1fr) 308px; padding-inline: 22px }
   nav button { gap: 8px }
+  .grid { grid-template-columns: repeat(auto-fill,minmax(max(86px,calc(var(--size) + 58px)),1fr)) }
 }
 @media(max-width:900px) {
   .top-inner { display: flex; flex-wrap: wrap; gap: 10px; padding: 12px 18px }
@@ -191,8 +191,6 @@ button.inline-link { display: inline; font: inherit; min-height: 0; padding: 0; 
   #inspector .artboard { height: 160px }
   #inspector #big-icon i { width: 72px; height: 72px }
   #notice { bottom: calc(94px + env(safe-area-inset-bottom)) }
-  .formats button { min-height: 44px }
-  .colors button { width: min(44px, 13.6vw) }
   .cell { scroll-margin: 210px 0 100px }
   .grid { grid-template-columns: repeat(auto-fill,minmax(92px,1fr)) }
 }
