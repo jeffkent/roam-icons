@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roam Icons · Save a place</title>
+  <style>
+    body { font: 1rem system-ui; min-height: 90vh; margin: 0; display: grid; place-items: center }
+    button { display: flex; align-items: center; gap: 0.6rem; border: none; border-radius: 1rem;
+      color: #2444d4; background: #edf1ff; font: inherit; padding: 0.8rem 1.2rem; cursor: pointer }
+    button[aria-pressed=true] { background: #2342cb; color: white }
+    button:focus-visible { outline: 3px solid #3454e8; outline-offset: 5px }
+    svg { display: block }
+  </style>
+</head>
+<body>
+  <button type="button" aria-pressed="false">
+    <span id="glyph"></span>
+    Save place
+  </button>
+  <script src="../Web/roam-icons.js"></script>
+  <script>
+    const button = document.querySelector("button");
+    const glyph = RoamIcons.mount(document.querySelector("#glyph"), "bookmark", {size: 32, decorative: true});
+    button.addEventListener("click", () => {
+      const saved = button.getAttribute("aria-pressed") === "true";
+      button.setAttribute("aria-pressed", String(!saved));
+      RoamIcons.play(glyph);
+    });
+  </script>
+</body>
+</html>

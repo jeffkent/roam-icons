@@ -1,0 +1,15 @@
+.build/
+.swiftpm/
+DerivedData/
+Package.resolved
+.DS_Store
+*.xcuserstate
+xcuserdata/
+*.xcresult/
+__pycache__/
+.env
+.env.*
+node_modules/
+*.log
+*.local
+reports/

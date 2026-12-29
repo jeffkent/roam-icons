@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Roam Icons · Animated icons for SwiftUI and the web</title>
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="top-inner">
+    <div class="brand">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#3658e9"/><path d="M7 23.5 11 11.6l8.2 8L26 9.5" fill="none" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="m17 25 7.7-3.9L29 26" fill="none" stroke="#b7d6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.3" cy="9.4" r="3.1" fill="#dbff8e"/></svg>
+      <span>Roam Icons</span>
+    </div>
+    <div class="searchbox">
+      <i data-icon="search"></i>
+      <input type="search" id="search" aria-label="Search icons" placeholder="Search icons" autocomplete="off" spellcheck="false">
+      <kbd id="shortcut">/</kbd>
+      <button class="bare" id="clear" aria-label="Clear search" hidden><i data-icon="close"></i></button>
+    </div>
+    <div class="tools">
+      <button id="license" class="bare text">MIT License</button>
+      <button id="theme" class="bare square" aria-label="Use dark theme" title="Switch theme"><i data-icon="moon"></i></button>
+      <button id="get-pack" class="primary dark"><i data-icon="download"></i> <span>Get<span class="wide"> the</span> icons</span></button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <nav id="categories" aria-label="Collections"></nav>
+  <main>
+    <div class="section-head">
+      <div class="heading"><h1 id="heading">All icons</h1><span id="count" role="status"></span></div>
+      <button class="outline" id="play-all" aria-label="Play all visible icons" title="Play all visible icons"><i data-icon="play"></i> Play all</button>
+    </div>
+    <div id="grid" class="grid" aria-labelledby="heading"></div>
+    <div class="empty" hidden id="empty">
+      <i data-icon="binoculars"></i><h2 id="empty-title"></h2><p id="empty-body"></p>
+      <button class="outline" id="show-all">Show all icons</button>
+    </div>
+  </main>
+  <aside id="desktop" aria-label="Selected icon">
+    <section class="details" id="details">
+      <div class="artboard">
+        <button id="big-icon" aria-label="Replay animation"><i></i></button>
+        <button id="favorite" class="square tile-button" aria-label="Save icon" aria-pressed="false"><i data-icon="heart"></i></button>
+        <button id="replay" class="tile-button"><i data-icon="refresh"></i> Replay</button>
+      </div>
+      <div class="content">
+        <h2 id="name"></h2>
+        <div class="metadata"><span id="category"></span><span id="time"></span></div>
+        <div class="field"><span>Color</span><div id="colors" class="colors" role="group" aria-label="Icon color"></div></div>
+        <div class="field adjust"><label for="size">Size</label><input id="size" type="range" min="16" max="48" value="28" step="2"><output for="size" id="pixels">28 px</output></div>
+        <div class="formats" role="group" aria-label="Code format">
+          <button data-format="SwiftUI">SwiftUI</button>
+          <button data-format="SVG">SVG</button>
+          <button data-format="Web">Web</button>
+        </div>
+        <pre tabindex="0" aria-label="Code to copy"><code id="snippet"></code></pre>
+        <button class="primary copy" id="copy"><i data-icon="copy"></i><span>Copy code</span></button>
+        <button class="bare export" id="download-one"><i data-icon="download"></i> Download animated SVG</button>
+      </div>
+    </section>
+  </aside>
+</div>
+<div id="mobile-bar" hidden>
+  <button id="quick" aria-label="Play icon"><i></i></button>
+  <div class="mini-label"><b id="mini-name"></b><small id="mini-category"></small></div>
+  <button class="square bare" id="quick-save" aria-label="Save icon"><i data-icon="heart"></i></button>
+  <button id="inspect" class="primary">Use icon</button>
+  <button class="square bare" id="mini-close" aria-label="Dismiss selection"><i data-icon="close"></i></button>
+</div>
+<dialog id="inspector" aria-labelledby="details-title">
+  <div class="dialog-head"><b id="details-title">Icon details</b><button class="square bare dismiss" aria-label="Close"><i data-icon="close"></i></button></div>
+  <div id="mobile-slot"></div>
+</dialog>
+<dialog id="downloads" aria-labelledby="downloads-title">
+  <div class="dialog-head"><h2 id="downloads-title">Get the icons</h2><button class="square bare dismiss" aria-label="Close"><i data-icon="close"></i></button></div>
+  <p class="intro">Free for personal and commercial projects. Each ZIP includes the <button class="inline-link" id="license-link">MIT license</button>.</p>
+  <div class="options">
+    <button data-pack="swift"><i data-icon="layers"></i><span><b>SwiftUI package</b><small>Source and tests for iOS and macOS</small></span><i data-icon="download"></i></button>
+    <button data-pack="animated"><i data-icon="play"></i><span><b>Animated SVGs</b><small>Click to play in a compatible browser</small></span><i data-icon="download"></i></button>
+    <button data-pack="web"><i data-icon="globe"></i><span><b>Web player</b><small>JavaScript library with a working example</small></span><i data-icon="download"></i></button>
+    <button data-pack="static"><i data-icon="edit"></i><span><b>Static SVGs</b><small>Vectors for design and development</small></span><i data-icon="download"></i></button>
+    <button data-pack="saved" id="pack-saved"><i data-icon="heart"></i><span><b>Saved icons</b><small id="pack-caption"></small></span><i data-icon="download"></i></button>
+  </div>
+</dialog>
+<dialog id="terms" aria-labelledby="license-title">
+  <div class="dialog-head"><h2 id="license-title">MIT License</h2><button class="square bare dismiss" aria-label="Close"><i data-icon="close"></i></button></div>
+  <div id="license-text"></div>
+</dialog>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<script id="player" src="../Web/roam-icons.js"></script>
+<script src="swift-source.js"></script>
+<script src="archive.js"></script>
+<script src="gallery.js"></script>
+</body>
+</html>

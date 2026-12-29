@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.gif binary
+Animated/*.svg linguist-generated=true
+SVG/*.svg linguist-generated=true
+Sources/RoamIcons/Generated/*.swift linguist-generated=true
+Preview/swift-source.js linguist-generated=true
+Web/roam-icons.js linguist-generated=true
